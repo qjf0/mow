@@ -1,5 +1,4 @@
 /* mow alpha 0.0.5 */
-
 #include "mow.h"
 
 #include <stdio.h>

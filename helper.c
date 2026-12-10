@@ -164,7 +164,7 @@ static int cmp_key(const void *a, const void *b)
 	const char *ka = *(const char *const *)a;
 	const char *kb = *(const char *const *)b;
 
-	return strcmp(ka, kb);
+	return strcmp(kb, ka);
 }
 
 void sort_keys(void)
