@@ -56,6 +56,8 @@ size_t hm_hash(const char *s);
 void hm_add(char *key, size_t start);
 struct entity *search(char *key);
 void split(void);
+void sort_keys(void);
+char **extract(const char *pattern, size_t *n);
 
 void init(void);
 void parse(void);

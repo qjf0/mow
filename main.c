@@ -1,4 +1,4 @@
-/* mow alpha 0.0.4 */
+/* mow alpha 0.0.5 */
 
 #include "mow.h"
 
@@ -101,6 +101,8 @@ void parse(void)
 
 		i = end - 1;
 	}
+
+	sort_keys();
 }
 
 void quit(void)

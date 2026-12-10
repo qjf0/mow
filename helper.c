@@ -158,3 +158,68 @@ void split(void)
 	}
 	rt.lines_n = k;
 }
+
+static int cmp_key(const void *a, const void *b)
+{
+	const char *ka = *(const char *const *)a;
+	const char *kb = *(const char *const *)b;
+
+	return strcmp(ka, kb);
+}
+
+void sort_keys(void)
+{
+	if (rt.keys_n > 1)
+		qsort(rt.keys, rt.keys_n, sizeof(*rt.keys), cmp_key);
+}
+
+static int pattern_match(const char *p, const char *s)
+{
+	if (*p == '\0')
+		return *s == '\0';
+
+	if (*p == '*') {
+		const char *t = s;
+
+		for (;;) {
+			if (pattern_match(p + 1, t))
+				return 1;
+			if (*t == '\0' || *t == ':')
+				return 0;
+			++t;
+		}
+	}
+
+	if (*p != *s)
+		return 0;
+
+	return pattern_match(p + 1, s + 1);
+}
+
+char **extract(const char *pattern, size_t *n)
+{
+	size_t count = 0;
+
+	for (size_t i = 0; i < rt.keys_n; ++i)
+		if (pattern_match(pattern, rt.keys[i]))
+			++count;
+
+	if (count == 0) {
+		*n = 0;
+		return NULL;
+	}
+
+	char **list = malloc(count * sizeof(*list));
+	if (!list) {
+		*n = 0;
+		return NULL;
+	}
+
+	size_t j = 0;
+	for (size_t i = 0; i < rt.keys_n; ++i)
+		if (pattern_match(pattern, rt.keys[i]))
+			list[j++] = rt.keys[i];
+
+	*n = j;
+	return list;
+}
