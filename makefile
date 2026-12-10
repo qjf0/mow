@@ -1,7 +1,8 @@
 CC      = gcc
 CFLAGS  = -Wall -Wextra -std=c11
 TARGET  = mow
-OBJ     = main.o helper.o
+SRC     = main.c helper.c $(wildcard modes/*.c)
+OBJ     = $(SRC:.c=.o)
 HDR     = mow.h config.h
 
 all: $(TARGET)

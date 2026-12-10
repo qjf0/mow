@@ -6,6 +6,15 @@
 
 #define ARRAY_LEN(a) (sizeof(a) / sizeof((a)[0]))
 
+struct mode {
+	const char *name;
+	const char *description;
+	int (*run)(int argc, char **argv);
+};
+
+extern const struct mode modes[];
+extern const size_t modes_n;
+
 struct entity {
 	char *key;
 	size_t start;

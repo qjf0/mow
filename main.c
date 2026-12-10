@@ -1,17 +1,55 @@
-/* mow alpha 0.0.2 */
+/* mow alpha 0.0.3 */
+
 #include "mow.h"
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 struct runtime rt;
 
-int main(void)
+#define MOW_DECL(id, cli, desc) int mode_##id(int argc, char **argv);
+MOW_MODES(MOW_DECL)
+#undef MOW_DECL
+
+#define MOW_ENTRY(id, cli, desc) { cli, desc, mode_##id },
+const struct mode modes[] = { MOW_MODES(MOW_ENTRY) };
+#undef MOW_ENTRY
+const size_t modes_n = ARRAY_LEN(modes);
+
+static void usage(void)
+{
+	fprintf(stderr, "usage: mow <mode> [args...]\nmodes:\n");
+	for (size_t i = 0; i < modes_n; ++i)
+		fprintf(stderr, "  %-12s %s\n",
+		        modes[i].name, modes[i].description);
+}
+
+static int dispatch(int argc, char **argv)
+{
+	for (size_t i = 0; i < modes_n; ++i)
+		if (strcmp(argv[0], modes[i].name) == 0)
+			return modes[i].run(argc, argv);
+
+	fprintf(stderr, "mow: unknown mode: %s\n", argv[0]);
+	return 1;
+}
+
+int main(int argc, char **argv)
 {
 	init();
 	parse();
+
+	int status;
+	if (argc > 1) {
+		status = dispatch(argc - 1, argv + 1);
+	} else {
+		usage();
+		status = 1;
+	}
+
 	quit();
-	return 0;
+	return status;
 }
 
 void init(void)

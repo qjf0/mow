@@ -1,5 +1,6 @@
 mow
-COMMIT
+*.o
+COMMIT*
 a.out
 .DS_Store
 test
