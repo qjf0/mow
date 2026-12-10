@@ -45,7 +45,7 @@ void load_files(void)
 
 size_t hm_hash(const char *s)
 {
-	size_t h = 1469598103934665603ULL;
+	size_t h = 14695981039346656037ULL;
 	while (*s) {
 		h ^= (unsigned char)*s++;
 		h *= 1099511628211ULL;

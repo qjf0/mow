@@ -1,4 +1,4 @@
-/* mow alpha 0.0.3 */
+/* mow alpha 0.0.4 */
 
 #include "mow.h"
 
@@ -60,22 +60,33 @@ void init(void)
 	load_files();
 }
 
+static char *key_of(char *line)
+{
+	if (line[0] != '@')
+		return NULL;
+
+	char *key = line + 1;
+	while (*key == ' ' || *key == '\t')
+		++key;
+
+	return *key == '\0' ? NULL : key;
+}
+
 void parse(void)
 {
 	split();
 
-	rt.keys   = malloc(rt.lines_n * sizeof(char *));
+	rt.keys_n = 0;
+	for (size_t i = 0; i < rt.lines_n; ++i)
+		if (key_of(rt.lines[i]))
+			++rt.keys_n;
+
+	rt.keys = malloc(rt.keys_n * sizeof(char *));
 	rt.keys_n = 0;
 
 	for (size_t i = 0; i < rt.lines_n; ++i) {
-		char *line = rt.lines[i];
-		if (line[0] != '@')
-			continue;
-
-		char *key = line + 1;
-		while (*key == ' ' || *key == '\t')
-			++key;
-		if (*key == '\0')
+		char *key = key_of(rt.lines[i]);
+		if (!key)
 			continue;
 
 		size_t start = i + 1;
